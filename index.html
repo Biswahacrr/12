@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COCKRODAIL PRO INJECTOR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Charkhe&family=Goldman:wght@400;700&family=Orbitron:wght@600;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        /* COLOR PALETTE & VARIABLES */
+        :root {
+            --cyber-cyan: #00f3ff;
+            --cyber-pink: #ff0055;
+            --cyber-purple: #9d4edd;
+            --dark-core: #040814;
+            --premium-glass: rgba(5, 11, 28, 0.75);
+            --card-border: rgba(0, 243, 255, 0.25);
+            --glow-heavy: 0 0 25px rgba(0, 243, 255, 0.45);
+        }
+
+        /* RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Goldman', sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--dark-core);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 15px;
+        }
+
+        /* THEME BACKGROUND HANDLERS */
+        body.default-theme {
+            background: radial-gradient(circle at 50% 30%, #0d1b3e 0%, #030712 100%);
+        }
+        
+        body.default-theme::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        #video-bg-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            display: none;
+            overflow: hidden;
+        }
+
+        #video-bg-container video {
+            width: 100%; height: 100%;
+            object-fit: cover;
+        }
+
+        .video-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, rgba(4, 8, 20, 0.92), rgba(13, 12, 32, 0.85));
+            z-index: -1;
+            display: none;
+        }
+
+        body.video-theme #video-bg-container,
+        body.video-theme .video-overlay {
+            display: block;
+        }
+
+        /* DESIGN 2.0 PREMIUM HEADER */
+        header {
+            text-align: center;
+            margin-top: 15px;
+            width: 100%;
+            z-index: 5;
+        }
+
+        .main-title {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 2.1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #fff, var(--cyber-cyan), #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineText 4s linear infinite, titleGlow 2s infinite alternate;
+            display: inline-block;
+        }
+
+        @keyframes shineText {
+            to { background-position: 200% center; }
+        }
+        @keyframes titleGlow {
+            0% { filter: drop-shadow(0 0 8px rgba(0, 243, 255, 0.6)); }
+            100% { filter: drop-shadow(0 0 18px rgba(255, 0, 85, 0.7)); }
+        }
+
+        .theme-toggle-btn {
+            background: rgba(0, 243, 255, 0.05);
+            border: 1px solid var(--cyber-cyan);
+            color: var(--cyber-cyan);
+            padding: 6px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            margin-top: 12px;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+            padding-left: 20px; padding-right: 20px;
+        }
+
+        .theme-toggle-btn:hover {
+            background: var(--cyber-cyan);
+            color: #000;
+            box-shadow: 0 0 15px var(--cyber-cyan);
+        }
+
+        /* CONTEMPORARY CYBERPUNK MAIN CARD */
+        .container {
+            width: 100%;
+            max-width: 400px;
+            margin: auto;
+            z-index: 3;
+        }
+
+        .login-card {
+            background: var(--premium-glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 30px 25px;
+            box-shadow: var(--glow-heavy), inset 0 0 20px rgba(0, 243, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated top edge line for gaming aesthetics */
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--cyber-pink), var(--cyber-cyan), var(--cyber-pink));
+            background-size: 200% auto;
+            animation: shineText 3s linear infinite;
+        }
+
+        .credits-box {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .dev-name {
+            font-size: 0.95rem;
+            color: #8cc2ff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: bold;
+            border-bottom: 1px dashed rgba(0, 243, 255, 0.2);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        /* PREMIUM DYNAMIC INPUTS */
+        .input-group {
+            position: relative;
+            margin-bottom: 22px;
+        }
+
+        .input-group input {
+            width: 100%;
+            background: rgba(2, 6, 18, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px 16px;
+            color: #fff;
+            font-size: 0.95rem;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--cyber-cyan);
+            box-shadow: 0 0 12px rgba(0, 243, 255, 0.35);
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        /* RADICAL GAMING BUTTONS */
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .btn-
